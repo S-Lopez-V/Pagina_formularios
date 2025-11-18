@@ -1,0 +1,144 @@
+<div class="fotos-estado-container">
+  <div class="form-header">
+    <h2 class="section-title">📷 Fotos de Estado de Motocicletas</h2>
+    <p class="section-subtitle">Registra el estado visual de las motocicletas con fotografías</p>
+  </div>
+
+  <form [formGroup]="fotosForm" (ngSubmit)="onSubmit()" class="fotos-form">
+    
+    <!-- Información de la Motocicleta -->
+    <div class="card-section">
+      <h3 class="card-title">Información de la Motocicleta</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="placa" class="form-label">Placa de la Moto *</label>
+          <input type="text" id="placa" class="form-control" 
+                 formControlName="placa" placeholder="ABC12G" maxlength="6"
+                 (input)="onPlacaInput($event)" style="text-transform: uppercase;">
+          <span class="error-message" 
+                *ngIf="fotosForm.get('placa')?.touched && fotosForm.get('placa')?.hasError('required')">
+            La placa es requerida
+          </span>
+          <span class="error-message" 
+                *ngIf="fotosForm.get('placa')?.touched && fotosForm.get('placa')?.hasError('pattern')">
+            Formato: 3 letras + 2 números + 1 letra (ej: ABC12G)
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="kilometraje" class="form-label">Kilometraje Actual *</label>
+          <input type="number" id="kilometraje" class="form-control" 
+                 formControlName="kilometraje" placeholder="Ingrese kilometraje">
+          <span class="error-message" 
+                *ngIf="fotosForm.get('kilometraje')?.touched && fotosForm.get('kilometraje')?.hasError('required')">
+            El kilometraje es requerido
+          </span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fechaInspeccion" class="form-label">Fecha de Inspección *</label>
+          <input type="date" id="fechaInspeccion" class="form-control" 
+                 formControlName="fechaInspeccion">
+        </div>
+        <div class="form-group">
+          <label for="inspector" class="form-label">Inspector *</label>
+          <input type="text" id="inspector" class="form-control" 
+                 formControlName="inspector" placeholder="Nombre del inspector">
+        </div>
+      </div>
+    </div>
+
+    <!-- Área de Subida de Fotos -->
+    <div class="card-section">
+      <h3 class="card-title">Subir Fotos del Estado</h3>
+      
+      <!-- Drag & Drop Area -->
+      <div class="upload-area" 
+           (click)="triggerFileInput()" 
+           (dragover)="onDragOver($event)" 
+           (drop)="onDrop($event)"
+           [class.drag-over]="isDragOver">
+        <div class="upload-content">
+          <i class="upload-icon">📷</i>
+          <h4 class="upload-title">Arrastra las fotos aquí o haz clic para seleccionar</h4>
+          <p class="upload-subtitle">Formatos: JPG, PNG, WEBP (máx. 10MB cada una)</p>
+          <p class="upload-limit">Máximo 10 fotos por inspección</p>
+        </div>
+        <input type="file" #fileInput (change)="onFileSelected($event)" 
+               multiple accept=".jpg,.jpeg,.png,.webp" style="display: none;">
+      </div>
+
+      <!-- Lista de Fotos Subidas -->
+      <div class="uploaded-photos" *ngIf="uploadedFiles.length > 0">
+        <h4 class="photos-title">Fotos Subidas ({{ uploadedFiles.length }}/10)</h4>
+        <div class="photos-grid">
+          <div class="photo-item" *ngFor="let file of uploadedFiles; let i = index">
+            <div class="photo-preview">
+              <img [src]="file.preview" [alt]="file.name" class="preview-image">
+              <div class="photo-overlay">
+                <button class="remove-photo" (click)="removePhoto(i)">
+                  <i class="remove-icon">❌</i>
+                </button>
+              </div>
+            </div>
+            <div class="photo-info">
+              <span class="photo-name">{{ file.name }}</span>
+              <span class="photo-size">{{ formatFileSize(file.size) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categorías de Fotos -->
+    <div class="card-section">
+      <h3 class="card-title">Categorías de Fotos</h3>
+      <div class="categories-grid">
+        <div class="category-item" *ngFor="let category of categoriasFotos">
+          <div class="category-header">
+            <i class="category-icon">{{ category.icono }}</i>
+            <span class="category-name">{{ category.nombre }}</span>
+            <span class="category-count">({{ getPhotosByCategory(category.id).length }})</span>
+          </div>
+          <div class="category-photos" *ngIf="getPhotosByCategory(category.id).length > 0">
+            <div class="category-photo" *ngFor="let photo of getPhotosByCategory(category.id)">
+              <img [src]="photo.preview" [alt]="photo.name" class="category-preview">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Observaciones -->
+    <div class="card-section">
+      <h3 class="card-title">Observaciones</h3>
+      <div class="form-group">
+        <label for="observaciones" class="form-label">Comentarios sobre el estado de la motocicleta</label>
+        <textarea id="observaciones" class="form-control textarea" 
+                  formControlName="observaciones" rows="4" 
+                  placeholder="Describe el estado general de la motocicleta, problemas encontrados, etc..."></textarea>
+      </div>
+    </div>
+
+    <!-- Botones de Acción -->
+    <div class="actions-section">
+      <div class="form-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getFormProgress()"></div>
+        </div>
+        <span class="progress-text">{{ getFormProgress() }}% Completado</span>
+      </div>
+      <div class="buttons-group">
+        <button type="submit" class="btn btn-save" [disabled]="!isFormValid()">
+          <i class="icon">💾</i> Guardar Fotos
+        </button>
+        <button type="button" class="btn btn-reset" (click)="limpiarFormulario()">
+          <i class="icon">🔄</i> Limpiar
+        </button>
+        <button type="button" class="btn btn-cancel" (click)="cancelarFormulario()">
+          <i class="icon">❌</i> Cancelar
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

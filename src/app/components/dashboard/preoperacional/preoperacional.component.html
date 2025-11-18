@@ -1,0 +1,462 @@
+<div class="preoperacional-container">
+  <!-- Encabezado -->
+  <div class="header-section">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-icon"></div>
+        <div class="company-info">
+          <h1 class="form-title">FORMULARIO PREOPERACIONAL</h1>
+          <p class="campaign-text">Campaña de Prevención en la Conducción de Motocicletas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="preoperacionalForm" (ngSubmit)="onSubmit()" class="form-container">
+    
+    <!-- 1) Campaña de Prevención -->
+    <div class="card-section">
+      <h3 class="card-title">1) Conoce usted la Campaña de prevención en la conducción de motocicletas?</h3>
+      <div class="campaign-info">
+        <p><strong>Objetivo:</strong> Proporcionar un material visible y llamativo que puedan ver los conductores en el momento de iniciar su conducción.</p>
+        <p><strong>Alcance:</strong> Conductores que desarrollan actividades laborales</p>
+        <p><strong>Estrategia:</strong> Se socializará información preventiva en preoperacional de tal forma que sea visible antes del momento de encender la motocicleta.</p>
+      </div>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="conoceCampana" value="si" [(ngModel)]="conoceCampana" [ngModelOptions]="{standalone: true}">
+          <span class="radio-mark"></span>
+          Sí
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="conoceCampana" value="no" [(ngModel)]="conoceCampana" [ngModelOptions]="{standalone: true}">
+          <span class="radio-mark"></span>
+          No
+        </label>
+      </div>
+    </div>
+
+    <!-- 2) Datos del Conductor y Moto -->
+    <div class="card-section">
+      <h3 class="card-title">2) Datos del Conductor y Moto</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="qlid" class="form-label">QLID *</label>
+          <input type="text" id="qlid" class="form-control" 
+                 formControlName="qlid" placeholder="Ingrese QLID">
+          <span class="error-message" 
+                *ngIf="preoperacionalForm.get('qlid')?.touched && preoperacionalForm.get('qlid')?.hasError('required')">
+            El QLID es requerido
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="nombreCompleto" class="form-label">Nombre Completo *</label>
+          <input type="text" id="nombreCompleto" class="form-control" 
+                 formControlName="nombreCompleto" placeholder="Ingrese nombre completo">
+          <span class="error-message" 
+                *ngIf="preoperacionalForm.get('nombreCompleto')?.touched && preoperacionalForm.get('nombreCompleto')?.hasError('required')">
+            El nombre es requerido
+          </span>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="placaMoto" class="form-label">Placa de la Moto *</label>
+          <input type="text" id="placaMoto" class="form-control" 
+                 formControlName="placaMoto" placeholder="ABC12G" maxlength="6"
+                 (input)="onPlacaInput($event)" style="text-transform: uppercase;">
+          <span class="error-message" 
+                *ngIf="preoperacionalForm.get('placaMoto')?.touched && preoperacionalForm.get('placaMoto')?.hasError('required')">
+            La placa es requerida
+          </span>
+          <span class="error-message" 
+                *ngIf="preoperacionalForm.get('placaMoto')?.touched && preoperacionalForm.get('placaMoto')?.hasError('pattern')">
+            Formato: 3 letras + 2 números + 1 letra (ej: ABC12G)
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="kilometraje" class="form-label">Kilometraje *</label>
+          <input type="number" id="kilometraje" class="form-control" 
+                 formControlName="kilometraje" placeholder="Ingrese kilometraje">
+          <span class="error-message" 
+                *ngIf="preoperacionalForm.get('kilometraje')?.touched && preoperacionalForm.get('kilometraje')?.hasError('required')">
+            El kilometraje es requerido
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3) Estado del Vehículo -->
+    <div class="card-section">
+      <h3 class="card-title">3) Estado del Vehículo</h3>
+      
+      <!-- Documentación -->
+      <div class="estado-subsection">
+        <h4 class="subsection-title">La documentación del vehículo y conductor son vigentes:</h4>
+        <div class="documentacion-lista">
+          <p>1. Licencia de Conducción</p>
+          <p>2. Licencia de Tránsito vehículo</p>
+          <p>3. Seguro Obligatorio</p>
+          <p>4. Revisión tecnicomecánica</p>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="documentacionVigente" value="buen_estado" [(ngModel)]="documentacionVigente" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Buen Estado / Cumple
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="documentacionVigente" value="mal_estado" [(ngModel)]="documentacionVigente" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Mal Estado / NO Cumple
+          </label>
+        </div>
+      </div>
+
+      <!-- Estado General -->
+      <div class="estado-subsection">
+        <h4 class="subsection-title">Estado General: Se encuentran en perfecto estado para operación y funcionamiento los siguientes elementos:</h4>
+        <div class="elementos-lista">
+          <p>1. Llantas y Rines (Labrado y presión)</p>
+          <p>2. Espejos Retrovisores izquierdo y derecho</p>
+          <p>3. Cojinería y asientos</p>
+          <p>4. Tanque de combustible</p>
+          <p>5. Tubo de escape/exhosto</p>
+          <p>6. Reposapies</p>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="estadoGeneralVehiculo" value="buen_estado" [(ngModel)]="estadoGeneralVehiculo" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Buen Estado / Cumple
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="estadoGeneralVehiculo" value="mal_estado" [(ngModel)]="estadoGeneralVehiculo" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Mal Estado / NO Cumple
+          </label>
+        </div>
+      </div>
+
+      <!-- Estado de Sistemas y Accesorios -->
+      <div class="estado-subsection">
+        <h4 class="subsection-title">Estado de sistemas y accesorios del vehículo:</h4>
+        <div class="elementos-lista">
+          <p>1. Luces altas y bajas</p>
+          <p>2. Luces direccionales (delanteros y traseros)</p>
+          <p>3. Luces traseras (cocuyos)</p>
+          <p>4. Stop y Luz de freno</p>
+          <p>5. Velocímetro y Odómetro</p>
+          <p>6. Encendido</p>
+          <p>7. Testigos de tablero</p>
+          <p>8. Bocina</p>
+          <p>9. Herramientas básicas</p>
+          <p>10. Casco con visor acrílico (marcado con placa)</p>
+          <p>11. Chaleco reflectivo</p>
+        </div>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="estadoSistemasAccesorios" value="buen_estado" [(ngModel)]="estadoSistemasAccesorios" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Buen Estado / Cumple
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="estadoSistemasAccesorios" value="mal_estado" [(ngModel)]="estadoSistemasAccesorios" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Mal Estado / NO Cumple
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4) Certificación de Salud -->
+    <div class="card-section">
+      <h3 class="card-title">4) Certifico que me encuentro en condiciones óptimas de salud que permiten la conducción y el desarrollo de actividades laborales</h3>
+      
+      <div class="salud-items">
+        <div class="salud-item" *ngFor="let item of saludItems; let i = index">
+          <div class="salud-pregunta">
+            <span class="salud-numero">{{ i + 1 }}.</span>
+            <span class="salud-texto">{{ item.pregunta }}</span>
+          </div>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" [name]="'salud_' + i" value="si" [(ngModel)]="item.respuesta" [ngModelOptions]="{standalone: true}">
+              <span class="radio-mark"></span>
+              Si me encuentro en condiciones óptimas de salud
+            </label>
+            <label class="radio-option">
+              <input type="radio" [name]="'salud_' + i" value="no" [(ngModel)]="item.respuesta" [ngModelOptions]="{standalone: true}">
+              <span class="radio-mark"></span>
+              No, por lo cual no conduciré e informaré a mi jefe inmediato
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5) Pregunta sobre elementos en mal estado -->
+    <div class="card-section">
+      <h3 class="card-title">5) ¿El vehículo presenta algún(os) elemento(s) que no cumplieron o están en mal estado?</h3>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="elementosMalEstado" value="si" [(ngModel)]="elementosMalEstado" [ngModelOptions]="{standalone: true}">
+          <span class="radio-mark"></span>
+          El vehículo, la documentación o conductor presenta elementos que no cumplen o en mal estado
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="elementosMalEstado" value="no" [(ngModel)]="elementosMalEstado" [ngModelOptions]="{standalone: true}">
+          <span class="radio-mark"></span>
+          El vehículo, documentación y conductor está en perfecto estado para la conducción funcionamiento y operación
+        </label>
+      </div>
+    </div>
+
+    <!-- 6) Elementos que no cumplieron (condicional) -->
+    <div class="card-section" *ngIf="elementosMalEstado === 'si'">
+      <h3 class="card-title">6) Elemento(s) que no cumplieron o están en mal estado</h3>
+      
+      <!-- Documentación no vigente -->
+      <div class="elementos-subsection">
+        <h4 class="subsection-title">Documentación no vigente</h4>
+        <div class="elementos-lista">
+          <p>1. Licencia de Conducción</p>
+          <p>2. Licencia de Tránsito vehículo</p>
+          <p>3. Seguro Obligatorio</p>
+          <p>4. Revisión tecnicomecánica</p>
+        </div>
+        <div class="radio-group" style="margin-bottom: 1rem;">
+          <label class="radio-option">
+            <input type="radio" 
+                   name="documentacionPerfectoEstado" 
+                   value="si" 
+                   [(ngModel)]="documentacionPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onDocumentacionPerfectoEstadoChange('si')">
+            <span class="radio-mark"></span>
+            Documentación en perfecto estado
+          </label>
+          <label class="radio-option">
+            <input type="radio" 
+                   name="documentacionPerfectoEstado" 
+                   value="no" 
+                   [(ngModel)]="documentacionPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onDocumentacionPerfectoEstadoChange('no')">
+            <span class="radio-mark"></span>
+            Seleccionar elementos que no cumplen
+          </label>
+        </div>
+        <div class="checkbox-group" *ngIf="documentacionPerfectoEstado === 'no' || !documentacionPerfectoEstado">
+          <label class="checkbox-label" *ngFor="let doc of documentacionItems">
+            <input type="checkbox" 
+                   [checked]="isDocumentacionSelected(doc)"
+                   (change)="toggleDocumentacion(doc, $event)"
+                   [disabled]="documentacionPerfectoEstado === 'si'">
+            <span class="checkmark"></span>
+            {{ doc }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Estado General del Vehículo -->
+      <div class="elementos-subsection">
+        <h4 class="subsection-title">Estado General del Vehículo:</h4>
+        <div class="elementos-lista">
+          <p>1. Llantas y Rines (Labrado y presión)</p>
+          <p>2. Espejos Retrovisores izquierdo y derecho</p>
+          <p>3. Cojinería y asientos</p>
+          <p>4. Estado del tanque de combustible</p>
+          <p>5. Tubo de escape/exhosto</p>
+          <p>6. Reposapies</p>
+        </div>
+        <div class="radio-group" style="margin-bottom: 1rem;">
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoGeneralPerfectoEstado" 
+                   value="si" 
+                   [(ngModel)]="estadoGeneralPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoGeneralPerfectoEstadoChange('si')">
+            <span class="radio-mark"></span>
+            Estado general en perfecto estado
+          </label>
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoGeneralPerfectoEstado" 
+                   value="no" 
+                   [(ngModel)]="estadoGeneralPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoGeneralPerfectoEstadoChange('no')">
+            <span class="radio-mark"></span>
+            Seleccionar elementos que no cumplen
+          </label>
+        </div>
+        <div class="checkbox-group" *ngIf="estadoGeneralPerfectoEstado === 'no' || !estadoGeneralPerfectoEstado">
+          <label class="checkbox-label" *ngFor="let elemento of estadoGeneralItems">
+            <input type="checkbox" 
+                   [checked]="isEstadoGeneralSelected(elemento)"
+                   (change)="toggleEstadoGeneral(elemento, $event)"
+                   [disabled]="estadoGeneralPerfectoEstado === 'si'">
+            <span class="checkmark"></span>
+            {{ elemento }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Estado Mecánico -->
+      <div class="elementos-subsection">
+        <h4 class="subsection-title">Estado Mecánico</h4>
+        <div class="elementos-lista">
+          <p>7. Funcionamiento del Clutch</p>
+          <p>8. Funcionamiento de frenos</p>
+          <p>9. Funcionamiento acelerador</p>
+          <p>10. Nivel aceite motor</p>
+          <p>11. Nivel líquido de frenos</p>
+          <p>12. Fuga de líquidos (gasolina, aceite)</p>
+          <p>13. Funcionamiento dirección</p>
+          <p>14. Estado de Batería</p>
+          <p>15. Amortiguadores</p>
+          <p>16. Estado de guayas</p>
+        </div>
+        <div class="radio-group" style="margin-bottom: 1rem;">
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoMecanicoPerfectoEstado" 
+                   value="si" 
+                   [(ngModel)]="estadoMecanicoPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoMecanicoPerfectoEstadoChange('si')">
+            <span class="radio-mark"></span>
+            Estado mecánico en perfecto estado
+          </label>
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoMecanicoPerfectoEstado" 
+                   value="no" 
+                   [(ngModel)]="estadoMecanicoPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoMecanicoPerfectoEstadoChange('no')">
+            <span class="radio-mark"></span>
+            Seleccionar elementos que no cumplen
+          </label>
+        </div>
+        <div class="checkbox-group" *ngIf="estadoMecanicoPerfectoEstado === 'no' || !estadoMecanicoPerfectoEstado">
+          <label class="checkbox-label" *ngFor="let elemento of estadoMecanicoItems">
+            <input type="checkbox" 
+                   [checked]="isEstadoMecanicoSelected(elemento)"
+                   (change)="toggleEstadoMecanico(elemento, $event)"
+                   [disabled]="estadoMecanicoPerfectoEstado === 'si'">
+            <span class="checkmark"></span>
+            {{ elemento }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Estado de Sistemas y Accesorios -->
+      <div class="elementos-subsection">
+        <h4 class="subsection-title">Estado de sistemas y accesorios del vehículo:</h4>
+        <div class="elementos-lista">
+          <p>17. Luces altas y bajas</p>
+          <p>18. Luces direccionales delanteros y traseros</p>
+          <p>19. Luces traseras (cocuyos)</p>
+          <p>20. Stop y Luz de freno</p>
+          <p>21. Velocímetro</p>
+          <p>22. Odómetro</p>
+          <p>23. Encendido</p>
+          <p>24. Testigos de tablero</p>
+          <p>25. Bocina</p>
+          <p>26. Herramientas básicas</p>
+          <p>27. Casco con visor acrílico (marcado con placa)</p>
+          <p>28. Chaleco reflectivo</p>
+        </div>
+        <div class="radio-group" style="margin-bottom: 1rem;">
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoSistemasPerfectoEstado" 
+                   value="si" 
+                   [(ngModel)]="estadoSistemasPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoSistemasPerfectoEstadoChange('si')">
+            <span class="radio-mark"></span>
+            Sistemas y accesorios en perfecto estado
+          </label>
+          <label class="radio-option">
+            <input type="radio" 
+                   name="estadoSistemasPerfectoEstado" 
+                   value="no" 
+                   [(ngModel)]="estadoSistemasPerfectoEstado" 
+                   [ngModelOptions]="{standalone: true}"
+                   (change)="onEstadoSistemasPerfectoEstadoChange('no')">
+            <span class="radio-mark"></span>
+            Seleccionar elementos que no cumplen
+          </label>
+        </div>
+        <div class="checkbox-group" *ngIf="estadoSistemasPerfectoEstado === 'no' || !estadoSistemasPerfectoEstado">
+          <label class="checkbox-label" *ngFor="let elemento of estadoSistemasItems">
+            <input type="checkbox" 
+                   [checked]="isEstadoSistemasSelected(elemento)"
+                   (change)="toggleEstadoSistemas(elemento, $event)"
+                   [disabled]="estadoSistemasPerfectoEstado === 'si'">
+            <span class="checkmark"></span>
+            {{ elemento }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7) Confirmaciones (condicional) -->
+    <div class="card-section" *ngIf="elementosMalEstado === 'no'">
+      <h3 class="card-title">7) Confirmaciones</h3>
+      
+      <div class="confirmacion-item">
+        <p class="confirmacion-texto">
+          Confirmo que cualquier condición insegura (criterio en Mal estado / NO Cumple) lo comunicaré telefónicamente a mi líder de territorio inmediatamente, para identificar medida de control y garantizar continuidad de la operación sin el uso de la motocicleta, esta no podrá ser usada para actividades laborales hasta que se haga la reparación y mantenimiento adecuado.
+        </p>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="confirmacionInsegura" value="si" [(ngModel)]="confirmacionInsegura" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Sí
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="confirmacionInsegura" value="no" [(ngModel)]="confirmacionInsegura" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            No
+          </label>
+        </div>
+      </div>
+
+      <div class="confirmacion-item">
+        <p class="confirmacion-texto">
+          Confirmo que inspeccioné mi vehículo de forma consciente y que se encuentra en condiciones óptimas para desarrollar mis desplazamientos
+        </p>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="confirmacionInspeccion" value="si" [(ngModel)]="confirmacionInspeccion" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            Sí
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="confirmacionInspeccion" value="no" [(ngModel)]="confirmacionInspeccion" [ngModelOptions]="{standalone: true}">
+            <span class="radio-mark"></span>
+            No
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de Enviar -->
+    <div class="actions-section">
+      <div class="form-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getFormProgress()"></div>
+        </div>
+        <span class="progress-text">{{ getFormProgress() }}% Completado</span>
+      </div>
+      <button type="submit" class="btn btn-save" [disabled]="!isFormComplete()">
+        <i class="icon"></i> Enviar
+      </button>
+    </div>
+  </form>
+</div>

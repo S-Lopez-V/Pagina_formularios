@@ -1,0 +1,47 @@
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+    <div class="tabs-container">
+        <div class="tab-buttons">
+            <button class="tab-button" 
+                    [class.active]="activeTab === 'preoperacional'"
+                    (click)="setActiveTab('preoperacional')">
+                <i class="tab-icon"></i>
+                <span>Preoperacional</span>
+            </button>
+            <button class="tab-button" 
+                    [class.active]="activeTab === 'mantenimientos'"
+                    (click)="setActiveTab('mantenimientos')">
+                <i class="tab-icon"></i>
+                <span>Mantenimientos</span>
+            </button>
+            <button class="tab-button" 
+                    [class.active]="activeTab === 'cambiar-password'"
+                    (click)="setActiveTab('cambiar-password')">
+                <i class="tab-icon"></i>
+                <span>Cambiar Contraseña</span>
+            </button>
+            <button class="tab-button" 
+                    *ngIf="isAdmin"
+                    [class.active]="activeTab === 'crear-usuario'"
+                    (click)="setActiveTab('crear-usuario')">
+                <i class="tab-icon"></i>
+                <span>Crear Usuario</span>
+            </button>
+        </div>
+        
+        <div class="tab-content">
+            <div *ngIf="activeTab === 'preoperacional'" class="tab-panel">
+                <app-preoperacional></app-preoperacional>
+            </div>
+            <div *ngIf="activeTab === 'mantenimientos'" class="tab-panel">
+                <app-mantenimientos></app-mantenimientos>
+            </div>
+            <div *ngIf="activeTab === 'cambiar-password'" class="tab-panel">
+                <app-cambiar-password></app-cambiar-password>
+            </div>
+            <div *ngIf="activeTab === 'crear-usuario' && isAdmin" class="tab-panel">
+                <app-register></app-register>
+            </div>
+        </div>
+    </div>
+</div>

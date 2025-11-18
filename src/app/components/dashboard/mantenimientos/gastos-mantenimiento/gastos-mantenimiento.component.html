@@ -1,0 +1,230 @@
+<div class="gastos-mantenimiento-container">
+  <div class="form-header">
+    <h2 class="section-title">💰 Gastos de Mantenimiento</h2>
+    <p class="section-subtitle">Registra y controla los gastos de mantenimiento de las motocicletas</p>
+  </div>
+
+  <form [formGroup]="gastosForm" (ngSubmit)="onSubmit()" class="gastos-form">
+    
+    <!-- Información de la Motocicleta -->
+    <div class="card-section">
+      <h3 class="card-title">Información de la Motocicleta</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="placa" class="form-label">Placa de la Moto *</label>
+          <input type="text" id="placa" class="form-control" 
+                 formControlName="placa" placeholder="ABC12G" maxlength="6"
+                 (input)="onPlacaInput($event)" style="text-transform: uppercase;">
+          <span class="error-message" 
+                *ngIf="gastosForm.get('placa')?.touched && gastosForm.get('placa')?.hasError('required')">
+            La placa es requerida
+          </span>
+          <span class="error-message" 
+                *ngIf="gastosForm.get('placa')?.touched && gastosForm.get('placa')?.hasError('pattern')">
+            Formato: 3 letras + 2 números + 1 letra (ej: ABC12G)
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="kilometraje" class="form-label">Kilometraje Actual *</label>
+          <input type="number" id="kilometraje" class="form-control" 
+                 formControlName="kilometraje" placeholder="Ingrese kilometraje">
+          <span class="error-message" 
+                *ngIf="gastosForm.get('kilometraje')?.touched && gastosForm.get('kilometraje')?.hasError('required')">
+            El kilometraje es requerido
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información del Gasto -->
+    <div class="card-section">
+      <h3 class="card-title">Información del Gasto</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fechaGasto" class="form-label">Fecha del Gasto *</label>
+          <input type="date" id="fechaGasto" class="form-control" 
+                 formControlName="fechaGasto">
+        </div>
+        <div class="form-group">
+          <label for="tipoGasto" class="form-label">Tipo de Gasto *</label>
+          <select id="tipoGasto" class="form-control" formControlName="tipoGasto">
+            <option value="">Seleccione el tipo</option>
+            <option value="preventivo">Mantenimiento Preventivo</option>
+            <option value="correctivo">Mantenimiento Correctivo</option>
+            <option value="repuestos">Repuestos</option>
+            <option value="lubricantes">Lubricantes</option>
+            <option value="neumaticos">Neumáticos</option>
+            <option value="bateria">Batería</option>
+            <option value="frenos">Sistema de Frenos</option>
+            <option value="electrico">Sistema Eléctrico</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="descripcion" class="form-label">Descripción del Gasto *</label>
+          <input type="text" id="descripcion" class="form-control" 
+                 formControlName="descripcion" placeholder="Ej: Cambio de aceite, reparación de frenos...">
+        </div>
+        <div class="form-group">
+          <label for="proveedor" class="form-label">Proveedor/Taller *</label>
+          <input type="text" id="proveedor" class="form-control" 
+                 formControlName="proveedor" placeholder="Nombre del proveedor o taller">
+        </div>
+      </div>
+    </div>
+
+    <!-- Información Financiera -->
+    <div class="card-section">
+      <h3 class="card-title">Información Financiera</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="valorGasto" class="form-label">Valor del Gasto *</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" id="valorGasto" class="form-control" 
+                   formControlName="valorGasto" placeholder="0" min="0" step="0.01">
+          </div>
+          <span class="error-message" 
+                *ngIf="gastosForm.get('valorGasto')?.touched && gastosForm.get('valorGasto')?.hasError('required')">
+            El valor es requerido
+          </span>
+          <span class="error-message" 
+                *ngIf="gastosForm.get('valorGasto')?.touched && gastosForm.get('valorGasto')?.hasError('min')">
+            El valor debe ser mayor a 0
+          </span>
+        </div>
+        <div class="form-group">
+          <label for="formaPago" class="form-label">Forma de Pago *</label>
+          <select id="formaPago" class="form-control" formControlName="formaPago">
+            <option value="">Seleccione forma de pago</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta_credito">Tarjeta de Crédito</option>
+            <option value="tarjeta_debito">Tarjeta de Débito</option>
+            <option value="transferencia">Transferencia Bancaria</option>
+            <option value="cheque">Cheque</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="numeroFactura" class="form-label">Número de Factura/Recibo</label>
+          <input type="text" id="numeroFactura" class="form-control" 
+                 formControlName="numeroFactura" placeholder="Número de factura o recibo">
+        </div>
+        <div class="form-group">
+          <label for="fechaVencimiento" class="form-label">Fecha de Vencimiento (si aplica)</label>
+          <input type="date" id="fechaVencimiento" class="form-control" 
+                 formControlName="fechaVencimiento">
+        </div>
+      </div>
+    </div>
+
+    <!-- Detalles Técnicos -->
+    <div class="card-section">
+      <h3 class="card-title">Detalles Técnicos</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="kilometrajeAnterior" class="form-label">Kilometraje Anterior</label>
+          <input type="number" id="kilometrajeAnterior" class="form-control" 
+                 formControlName="kilometrajeAnterior" placeholder="Kilometraje antes del mantenimiento">
+        </div>
+        <div class="form-group">
+          <label for="proximoMantenimiento" class="form-label">Próximo Mantenimiento (km)</label>
+          <input type="number" id="proximoMantenimiento" class="form-control" 
+                 formControlName="proximoMantenimiento" placeholder="Kilometraje para próximo mantenimiento">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="observaciones" class="form-label">Observaciones Técnicas</label>
+        <textarea id="observaciones" class="form-control textarea" 
+                  formControlName="observaciones" rows="4" 
+                  placeholder="Detalles técnicos del trabajo realizado, repuestos utilizados, etc..."></textarea>
+      </div>
+    </div>
+
+    <!-- Subida de Documentos -->
+    <div class="card-section">
+      <h3 class="card-title">Documentos de Soporte</h3>
+      
+      <!-- Drag & Drop Area -->
+      <div class="upload-area" 
+           (click)="triggerFileInput()" 
+           (dragover)="onDragOver($event)" 
+           (drop)="onDrop($event)"
+           [class.drag-over]="isDragOver">
+        <div class="upload-content">
+          <i class="upload-icon">📄</i>
+          <h4 class="upload-title">Arrastra los documentos aquí o haz clic para seleccionar</h4>
+          <p class="upload-subtitle">Formatos: PDF, JPG, PNG (máx. 5MB cada uno)</p>
+          <p class="upload-limit">Facturas, recibos, garantías, etc.</p>
+        </div>
+        <input type="file" #fileInput (change)="onFileSelected($event)" 
+               multiple accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+      </div>
+
+      <!-- Lista de Documentos Subidos -->
+      <div class="uploaded-documents" *ngIf="uploadedFiles.length > 0">
+        <h4 class="documents-title">Documentos Subidos ({{ uploadedFiles.length }})</h4>
+        <div class="documents-grid">
+          <div class="document-item" *ngFor="let file of uploadedFiles; let i = index">
+            <div class="document-preview">
+              <i class="document-icon">{{ getFileIcon(file.type) }}</i>
+              <div class="document-overlay">
+                <button class="remove-document" (click)="removeDocument(i)">
+                  <i class="remove-icon">❌</i>
+                </button>
+              </div>
+            </div>
+            <div class="document-info">
+              <span class="document-name">{{ file.name }}</span>
+              <span class="document-size">{{ formatFileSize(file.size) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen de Gastos -->
+    <div class="card-section">
+      <h3 class="card-title">Resumen de Gastos</h3>
+      <div class="summary-stats">
+        <div class="stat-item">
+          <span class="stat-label">Total Gastos:</span>
+          <span class="stat-value">${{ getTotalGastos() | number:'1.2-2' }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Cantidad de Gastos:</span>
+          <span class="stat-value">{{ gastosRegistrados.length }}</span>
+        </div>
+        <div class="stat-item" *ngIf="gastosRegistrados.length > 0">
+          <span class="stat-label">Promedio por Gasto:</span>
+          <span class="stat-value">${{ getPromedioGastos() | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones de Acción -->
+    <div class="actions-section">
+      <div class="form-progress">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getFormProgress()"></div>
+        </div>
+        <span class="progress-text">{{ getFormProgress() }}% Completado</span>
+      </div>
+      <div class="buttons-group">
+        <button type="submit" class="btn btn-save" [disabled]="!isFormValid()">
+          <i class="icon">💾</i> Guardar Gasto
+        </button>
+        <button type="button" class="btn btn-reset" (click)="limpiarFormulario()">
+          <i class="icon">🔄</i> Limpiar
+        </button>
+        <button type="button" class="btn btn-cancel" (click)="cancelarFormulario()">
+          <i class="icon">❌</i> Cancelar
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

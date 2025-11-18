@@ -1,0 +1,19 @@
+<div class="navbar-container">
+    <div class="navbar-content">
+        <div class="logo-section">
+            <div class="logo-icon"></div>
+            <span class="logo-text">NCR Atleos</span>
+        </div>
+        
+        <div class="nav-section">
+            <div class="welcome-text">
+                <span>Bienvenido, {{ usuarioActual?.nombreUsuario }}</span>
+                <span *ngIf="usuarioActual?.rol === 'admin'" class="admin-badge">(Admin)</span>
+            </div>
+            <button class="logout-btn" (click)="logout()">
+                <i class="logout-icon"></i>
+                <span>Salir</span>
+            </button>
+        </div>
+    </div>
+</div>

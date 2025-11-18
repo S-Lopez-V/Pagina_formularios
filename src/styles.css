@@ -1,0 +1,4 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Import centralized color variables */
+@import './app/shared/colors.css';

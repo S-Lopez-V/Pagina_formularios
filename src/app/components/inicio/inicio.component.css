@@ -1,0 +1,94 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: var(--color-bg-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animación de fondo dinámico */
+:host::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, var(--color-success-light) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(3, 10, 26, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(45, 90, 71, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.layout {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Transiciones suaves para cambios de ruta */
+.layout {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Efecto de entrada para el contenido */
+.layout.ng-enter {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos globales para formularios */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--color-border-secondary);
+    border-radius: 12px;
+    background: var(--color-secondary-rgba-10);
+    color: var(--color-text-white);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-success);
+    box-shadow: 0 0 0 3px var(--color-success-light);
+    background: var(--color-secondary-rgba-15);
+}
+
+.form-control::placeholder {
+    color: var(--color-text-white-muted);
+}
+
+.buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}

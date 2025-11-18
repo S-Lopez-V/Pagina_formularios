@@ -1,0 +1,44 @@
+<div class="mantenimientos-container">
+  <!-- Encabezado -->
+  <div class="header-section">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="logo-icon">🔧</div>
+        <div class="company-info">
+          <h1 class="page-title">MANTENIMIENTOS</h1>
+          <p class="page-subtitle">Gestión de Mantenimiento de Motocicletas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegación por Pestañas -->
+  <div class="tabs-container">
+    <div class="tabs-navigation">
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'fotos'"
+        (click)="setActiveTab('fotos')">
+        <i class="tab-icon">📷</i>
+        <span class="tab-text">Fotos de Estado</span>
+      </button>
+      <button 
+        class="tab-button" 
+        [class.active]="activeTab === 'gastos'"
+        (click)="setActiveTab('gastos')">
+        <i class="tab-icon">💰</i>
+        <span class="tab-text">Gastos de Mantenimiento</span>
+      </button>
+    </div>
+
+    <!-- Contenido de las Pestañas -->
+    <div class="tab-content">
+      <div *ngIf="activeTab === 'fotos'" class="tab-panel">
+        <app-fotos-estado></app-fotos-estado>
+      </div>
+      <div *ngIf="activeTab === 'gastos'" class="tab-panel">
+        <app-gastos-mantenimiento></app-gastos-mantenimiento>
+      </div>
+    </div>
+  </div>
+</div>

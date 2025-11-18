@@ -1,0 +1,95 @@
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <div class="register-icon"></div>
+            <h2 class="register-title">Crear Usuario</h2>
+            <p class="register-subtitle">Registra un nuevo usuario en el sistema</p>
+        </div>
+
+        <form [formGroup]="register" (ngSubmit)="registrarUsuario()" class="register-form">
+            <div class="form-group">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input 
+                    type="text" 
+                    id="usuario"
+                    class="form-control" 
+                    placeholder="Ingresa tu usuario" 
+                    formControlName="usuario">
+                <span class="error-message" 
+                      *ngIf="register.get('usuario')?.touched && register.get('usuario')?.hasError('required')">
+                    El usuario <strong>es requerido</strong>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Contraseña</label>
+                <div class="password-input">
+                    <input 
+                        type="password" 
+                        id="password"
+                        class="form-control" 
+                        placeholder="Ingresa tu contraseña" 
+                        formControlName="password">
+                    <span class="password-toggle" (click)="togglePasswordVisibility('password')">
+                        {{ showPassword ? 'Ver' : 'Ocultar' }}
+                    </span>
+                </div>
+                <span class="error-message" 
+                      *ngIf="register.get('password')?.touched && register.get('password')?.hasError('required')">
+                    La contraseña <strong>es requerida</strong>
+                </span>
+                <span class="error-message" 
+                      *ngIf="register.get('password')?.touched && register.get('password')?.hasError('minlength')">
+                    La contraseña debe tener mínimo <strong>4 caracteres</strong>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                <div class="password-input">
+                    <input 
+                        type="password" 
+                        id="confirmPassword"
+                        class="form-control" 
+                        placeholder="Confirma tu contraseña" 
+                        formControlName="confirmPassword">
+                    <span class="password-toggle" (click)="togglePasswordVisibility('confirmPassword')">
+                        {{ showConfirmPassword ? 'Ver' : 'Ocultar' }}
+                    </span>
+                </div>
+                <span class="error-message" 
+                      *ngIf="register.get('confirmPassword')?.touched && register.hasError('notSame')">
+                    Las contraseñas <strong>no coinciden</strong>
+                </span>
+            </div>
+
+            <div class="form-group" *ngIf="successMessage">
+                <span style="color: green; font-weight: bold;">
+                    {{ successMessage }}
+                </span>
+            </div>
+
+            <div class="form-group" *ngIf="errorMessage">
+                <span class="error-message">
+                    <strong>{{ errorMessage }}</strong>
+                </span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" 
+                        type="submit"
+                        [disabled]="register.invalid">
+                    <i class="btn-icon"></i>
+                    <span>Crear Usuario</span>
+                </button>
+                <button class="btn btn-secondary" 
+                        *ngIf="!isInDashboard"
+                        type="button" 
+                        routerLink="/inicio/login">
+                    <i class="btn-icon"></i>
+                    <span>Volver</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

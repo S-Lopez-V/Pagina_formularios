@@ -1,0 +1,119 @@
+:host {
+    display: block;
+    width: 100%;
+    background: var(--color-primary);
+    padding: 0.8rem 1.6rem;
+    margin-bottom: 0;
+    border-bottom: 2px solid var(--color-primary-dark);
+}
+
+.navbar-container {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo-icon {
+    font-size: 1.6rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.logo-text {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-section {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.welcome-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.admin-badge {
+    background: rgba(255, 215, 0, 0.2);
+    color: #FFD700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.logout-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.logout-icon {
+    font-size: 0.88rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    :host {
+        padding: 0.8rem;
+    }
+    
+    .navbar-content {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+    
+    .logo-text {
+        font-size: 1.04rem;
+    }
+    
+    .nav-section {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .logout-btn {
+        width: 100%;
+        max-width: 160px;
+        justify-content: center;
+    }
+}

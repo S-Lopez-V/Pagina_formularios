@@ -1,0 +1,66 @@
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon"></div>
+            <h2 class="login-title">Iniciar Sesión</h2>
+            <p class="login-subtitle">Accede a tu cuenta</p>
+        </div>
+
+        <form [formGroup]="login" (ngSubmit)="onSubmit()" class="login-form">
+            <div class="form-group">
+                <label for="usuario" class="form-label">Usuario</label>
+                <input 
+                    type="text" 
+                    id="usuario"
+                    class="form-control" 
+                    placeholder="Ingresa tu usuario" 
+                    formControlName="usuario">
+                <span class="error-message" 
+                      *ngIf="login.get('usuario')?.touched && login.get('usuario')?.hasError('required')">
+                    El usuario es <strong>requerido</strong>
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Contraseña</label>
+                <div class="password-input">
+                    <input 
+                        type="password" 
+                        id="password"
+                        class="form-control" 
+                        placeholder="Ingresa tu contraseña" 
+                        formControlName="password">
+                    <span class="password-toggle" (click)="togglePasswordVisibility()">
+                        {{ showPassword ? 'Ver' : 'Ocultar' }}
+                    </span>
+                </div>
+                <span class="error-message" 
+                      *ngIf="login.get('password')?.touched && login.get('password')?.hasError('required')">
+                    La contraseña es <strong>requerida</strong>
+                </span>
+            </div>
+
+            <div class="form-group" *ngIf="errorMessage">
+                <span class="error-message">
+                    <strong>{{ errorMessage }}</strong>
+                </span>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" 
+                        [disabled]="login.invalid" 
+                        type="submit">
+                    <i class="btn-icon"></i>
+                    <span>Ingresar</span>
+                </button>
+                <button class="btn btn-secondary" 
+                        type="button" 
+                        routerLink="/inicio">
+                    <i class="btn-icon"></i>
+                    <span>Volver</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

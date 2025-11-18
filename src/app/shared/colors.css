@@ -1,0 +1,131 @@
+/* ===========================================
+   COLOR PALETTE - CENTRALIZED VARIABLES
+   =========================================== */
+
+:root {
+  /* Primary Colors */
+  --color-primary: #004e42;
+  --color-primary-light: #006b5c;
+  --color-primary-dark: #003a32;
+  --color-primary-gradient: linear-gradient(45deg, #004e42, #006b5c);
+  --color-primary-gradient-reverse: linear-gradient(45deg, #006b5c, #004e42);
+  
+  /* Secondary Colors */
+  --color-secondary: white;
+  --color-secondary-rgba-10: rgba(255, 255, 255, 0.1);
+  --color-secondary-rgba-15: rgba(255, 255, 255, 0.15);
+  --color-secondary-rgba-20: rgba(255, 255, 255, 0.2);
+  --color-secondary-rgba-80: rgba(255, 255, 255, 0.8);
+  
+  /* Text Colors */
+  --color-text-primary: black;
+  --color-text-secondary: #333333;
+  --color-text-light: #666666;
+  --color-text-muted: #999999;
+  --color-text-white: white;
+  --color-text-white-muted: #b0b0b0;
+  --color-text-white-light: #e0e0e0;
+  
+  /* Background Colors */
+  --color-bg-primary: #004e42;
+  --color-bg-secondary: white;
+  --color-bg-dark: #1a2332;
+  --color-bg-dark-secondary: #2d5a47;
+  --color-bg-gradient: linear-gradient(135deg, #1a2332, #2d5a47);
+  --color-bg-card: rgba(255, 255, 255, 0.1);
+  --color-bg-card-light: rgba(255, 255, 255, 0.05);
+  
+  /* Border Colors */
+  --color-border-primary: #004e42;
+  --color-border-secondary: rgba(255, 255, 255, 0.2);
+  --color-border-light: rgba(255, 255, 255, 0.1);
+  --color-border-focus: #004e42;
+  
+  /* Status Colors */
+  --color-success: #00A859;
+  --color-success-light: rgba(0, 168, 89, 0.1);
+  --color-success-gradient: linear-gradient(45deg, #00A859, #025a31);
+  
+  --color-error: #e74c3c;
+  --color-error-light: rgba(231, 76, 60, 0.3);
+  --color-error-gradient: linear-gradient(45deg, #e74c3c, #c0392b);
+  
+  --color-warning: #f39c12;
+  --color-info: #3498db;
+  
+  /* Gray Colors for Back Buttons */
+  --color-gray: #95a5a6;
+  --color-gray-dark: #7f8c8d;
+  --color-gray-gradient: linear-gradient(45deg, #95a5a6, #7f8c8d);
+  --color-gray-gradient-reverse: linear-gradient(45deg, #7f8c8d, #95a5a6);
+  
+  /* Shadow Colors */
+  --color-shadow-primary: rgba(0, 78, 66, 0.3);
+  --color-shadow-secondary: rgba(0, 0, 0, 0.3);
+  --color-shadow-card: rgba(0, 0, 0, 0.3);
+  --color-shadow-button: rgba(0, 78, 66, 0.4);
+  --color-shadow-gray: rgba(149, 165, 166, 0.4);
+  
+  /* Hover States */
+  --color-hover-primary: #006b5c;
+  --color-hover-secondary: rgba(255, 255, 255, 0.2);
+  
+  /* Focus States */
+  --color-focus-primary: #004e42;
+  --color-focus-shadow: rgba(0, 78, 66, 0.3);
+}
+
+/* ===========================================
+   UTILITY CLASSES FOR COMMON COLOR USAGE
+   =========================================== */
+
+/* Text Color Utilities */
+.text-primary { color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+.text-black { color: var(--color-text-primary) !important; }
+.text-white { color: var(--color-text-white) !important; }
+.text-muted { color: var(--color-text-muted) !important; }
+
+/* Background Color Utilities */
+.bg-primary { background-color: var(--color-primary) !important; }
+.bg-secondary { background-color: var(--color-secondary) !important; }
+.bg-gradient { background: var(--color-bg-gradient) !important; }
+.bg-card { background: var(--color-bg-card) !important; }
+
+/* Border Color Utilities */
+.border-primary { border-color: var(--color-border-primary) !important; }
+.border-secondary { border-color: var(--color-border-secondary) !important; }
+
+/* Button Color Utilities */
+.btn-primary-custom {
+  background: var(--color-primary-gradient) !important;
+  color: var(--color-text-white) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.btn-primary-custom:hover {
+  background: var(--color-primary-gradient-reverse) !important;
+  color: var(--color-text-white) !important;
+}
+
+.btn-secondary-custom {
+  background: var(--color-secondary) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-secondary) !important;
+}
+
+.btn-secondary-custom:hover {
+  background: var(--color-hover-secondary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.btn-gray-custom {
+  background: var(--color-gray-gradient) !important;
+  color: var(--color-text-white) !important;
+  border-color: var(--color-gray) !important;
+}
+
+.btn-gray-custom:hover {
+  background: var(--color-gray-gradient-reverse) !important;
+  color: var(--color-text-white) !important;
+}
